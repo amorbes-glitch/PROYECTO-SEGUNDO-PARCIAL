@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7c94b">
+  <title>Isla de los Pequeños Exploradores</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <button class="brand" data-view="inicio" aria-label="Ir al inicio">
+        <span class="brand__sun">☀</span>
+        <span><b>ISLA</b><small>DE LOS PEQUEÑOS EXPLORADORES</small></span>
+      </button>
+      <button id="menuToggle" class="icon-button" aria-label="Abrir menú">☰</button>
+      <nav id="mainNav" class="nav" aria-label="Navegación principal">
+        <button data-view="inicio" class="active">Inicio</button>
+        <button data-view="isla">Explorar isla</button>
+        <button data-view="aula">Aula Montessori</button>
+        <button data-view="juegos">Juegos</button>
+        <button data-view="pedagogico">Espacio pedagógico</button>
+        <button data-view="progreso">Mi progreso</button>
+        <button data-view="recursos">Recursos</button>
+      </nav>
+      <div class="topbar__actions">
+        <button id="soundToggle" class="icon-button" aria-label="Activar o desactivar sonido">🔊</button>
+        <div class="star-counter" title="Estrellas obtenidas">⭐ <b id="starCount">0</b></div>
+      </div>
+    </header>
+
+    <main>
+      <section id="view-inicio" class="view active">
+        <div class="hero">
+          <div class="hero__copy">
+            <p class="eyebrow"><span></span> MUNDO EDUCATIVO 3D</p>
+            <h1>Aprende, juega<br>y <em>descubre</em></h1>
+            <p>Viaja por una isla viva, entra al aula Montessori y vive aventuras pensadas para curiosos de 3 a 6 años.</p>
+            <div class="hero__buttons">
+              <button class="btn btn--primary" data-view="isla">EXPLORAR LA ISLA <span>→</span></button>
+              <button class="btn btn--ghost" data-view="juegos">CONOCER LOS JUEGOS</button>
+            </div>
+            <div class="hero__proof"><span>✦</span><p><b>4 rincones reales</b><small>Experiencias activas y guiadas</small></p></div>
+          </div>
+          <div class="hero__stage" aria-label="Isla educativa tridimensional">
+            <div id="sceneCanvas" class="scene-canvas"></div>
+            <div class="stage-glow"></div>
+            <div class="stage-tag stage-tag--one"><span>4</span><p><b>RINCONES</b><small>por descubrir</small></p></div>
+            <div class="stage-tag stage-tag--two"><span>✦</span><p><b>APRENDE</b><small>jugando</small></p></div>
+            <p class="stage-hint">ARRASTRA PARA EXPLORAR <span>↻</span></p>
+          </div>
+        </div>
+        <div class="quick-grid">
+          <button data-view="aula" class="quick-card quick-card--yellow"><span>🏡</span><b>Aula Montessori</b><small>4 rincones reales</small></button>
+          <button data-view="juegos" class="quick-card quick-card--blue"><span>🎮</span><b>12 aventuras</b><small>Aprender jugando</small></button>
+          <button data-view="pedagogico" class="quick-card quick-card--mint"><span>📚</span><b>Espacio pedagógico</b><small>Guía para docentes</small></button>
+          <button data-view="progreso" class="quick-card quick-card--coral"><span>🏅</span><b>Mi progreso</b><small>Estrellas y medallas</small></button>
+        </div>
+      </section>
+
+      <section id="view-isla" class="view">
+        <div class="scene-shell">
+          <div id="sceneHost" aria-label="Isla educativa tridimensional"></div>
+          <div class="scene-loading" id="sceneLoading">Preparando la isla…</div>
+          <div class="scene-help">
+            <span>🖱 Arrastra para girar</span><span>🔎 Usa la rueda para acercar</span><span>👆 Toca un rincón</span>
+          </div>
+          <div class="scene-controls">
+            <button id="resetCamera" class="icon-button" aria-label="Ver isla completa">⌂</button>
+            <button id="sceneSound" class="icon-button" aria-label="Sonido del escenario">🔊</button>
+          </div>
+          <button id="sceneEnter" class="scene-enter hidden">Entrar al rincón <span>→</span></button>
+        </div>
+      </section>
+
+      <section id="view-aula" class="view">
+        <div class="section-heading">
+          <p class="eyebrow">AULA MONTESSORI</p>
+          <h2>Elige tu rincón de aprendizaje</h2>
+          <p>Observa, toca y descubre. Cada espacio propone una actividad breve y autónoma.</p>
+        </div>
+        <div id="cornerGrid" class="corner-grid"></div>
+        <div id="cornerPanel" class="corner-panel hidden">
+          <button id="cornerBack" class="btn btn--light">← Volver a los rincones</button>
+          <div id="cornerContent"></div>
+        </div>
+      </section>
+
+      <section id="view-world" class="view">
+        <div id="worldView"></div>
+      </section>
+
+      <section id="view-juegos" class="view">
+        <div class="section-heading">
+          <p class="eyebrow">AVENTURAS PARA APRENDER</p>
+          <h2>Elige una aventura</h2>
+          <p>Responde, descubre y gana estrellas. Los errores también enseñan.</p>
+        </div>
+        <div id="gameGrid" class="game-grid"></div>
+        <div id="gameScreen" class="game-screen hidden">
+          <div class="game-screen__top">
+            <button id="gameBack" class="btn btn--light">← Aventuras</button>
+            <div><span id="gameProgressText">Ronda 1 de 5</span><div class="progress"><i id="gameProgress"></i></div></div>
+            <span class="game-score">⭐ <b id="gameScore">0</b></span>
+          </div>
+          <div id="gameQuestion" class="game-question"></div>
+        </div>
+      </section>
+
+      <section id="view-pedagogico" class="view">
+        <div class="section-heading">
+          <p class="eyebrow">ESPACIO PEDAGÓGICO</p>
+          <h2>Formación para acompañar el aprendizaje</h2>
+          <p>Ideas prácticas, fundamentos y experiencias para docentes y estudiantes de Educación Inicial.</p>
+        </div>
+        <div class="pedagogy-layout">
+          <aside class="topic-list" id="topicList"></aside>
+          <article id="topicContent" class="topic-content"></article>
+        </div>
+      </section>
+
+      <section id="view-progreso" class="view">
+        <div class="section-heading">
+          <p class="eyebrow">MI PROGRESO</p>
+          <h2>Mis descubrimientos</h2>
+        </div>
+        <div class="progress-dashboard">
+          <div class="progress-card progress-card--hero"><span>⭐</span><b id="progressStars">0</b><small>estrellas</small></div>
+          <div class="progress-card"><span>🎯</span><b id="completedCount">0</b><small>actividades completas</small></div>
+          <div class="progress-card"><span>🏅</span><b id="badgeCount">0</b><small>insignias</small></div>
+        </div>
+        <h3>Insignias</h3>
+        <div id="badgeCollection" class="badge-grid"></div>
+        <h3>Actividades realizadas</h3>
+        <div id="activityList" class="activity-list"></div>
+      </section>
+
+      <section id="view-recursos" class="view">
+        <div class="section-heading">
+          <p class="eyebrow">RECURSOS</p>
+          <h2>Materiales para imprimir y compartir</h2>
+        </div>
+        <div class="resource-grid">
+          <article><span>🎨</span><h3>Ficha de colores</h3><p>Empareja objetos con sus colores.</p><button class="btn btn--primary print-resource" data-title="Ficha de colores">Imprimir</button></article>
+          <article><span>🔢</span><h3>Conteo del 1 al 10</h3><p>Cuenta elementos y escribe el número.</p><button class="btn btn--primary print-resource" data-title="Conteo del 1 al 10">Imprimir</button></article>
+          <article><span>🌱</span><h3>Ciclo de una planta</h3><p>Ordena las etapas de crecimiento.</p><button class="btn btn--primary print-resource" data-title="Ciclo de una planta">Imprimir</button></article>
+          <article><span>📝</span><h3>Planificación Montessori</h3><p>Guía breve para preparar una experiencia.</p><button class="btn btn--primary print-resource" data-title="Planificación Montessori">Imprimir</button></article>
+        </div>
+      </section>
+    </main>
+
+    <button id="guideButton" class="guide-button" aria-label="Abrir guía de Félix"><span>🦊</span><b>Félix</b></button>
+    <aside id="guide" class="guide hidden" aria-live="polite">
+      <button id="guideClose" aria-label="Cerrar guía">×</button>
+      <div class="guide__avatar">🦊</div>
+      <div><b>Félix te acompaña</b><p id="guideText">¡Bienvenido! Elige una aventura y descubre algo nuevo.</p></div>
+      <button id="guideSpeak" class="icon-button" aria-label="Escuchar mensaje">🔊</button>
+    </aside>
+    <div id="toast" class="toast" role="status"></div>
+    <div id="celebration" class="celebration hidden"><div><b>¡Excelente!</b><span>⭐</span><p>Has completado la actividad.</p><button id="celebrationClose" class="btn btn--primary">Seguir explorando</button></div></div>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
